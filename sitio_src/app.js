@@ -142,8 +142,10 @@ function tarjetaDia(dia) {
   const c = document.createElement("div"); c.className = "dia"; c.dataset.color = dia.color || "";
   const cab = document.createElement("div"); cab.className = "dia-cab";
   cab.innerHTML = "<h3></h3><span class='num'></span>";
-  cab.querySelector("h3").textContent = dia.dia; cab.querySelector(".num").textContent = dia.fecha.slice(8);
+  cab.querySelector("h3").textContent = dia.dia.charAt(0) + dia.dia.slice(1).toLowerCase(); cab.querySelector(".num").textContent = parseInt(dia.fecha.slice(8), 10);
   c.appendChild(cab);
+  const celeb = document.createElement("div"); celeb.className = "celeb"; celeb.textContent = dia.celebracion || "";
+  c.appendChild(celeb);
   const col = document.createElement("div"); col.className = "color"; col.textContent = "Color litúrgico: " + (dia.color || "—");
   c.appendChild(col);
   if (dia.opciones && dia.opciones.length > 1) {
@@ -151,7 +153,7 @@ function tarjetaDia(dia) {
       guardar(); c.replaceWith(tarjetaDia(dia)); vistaPrevia();
     }));
   }
-  c.appendChild(entrada("Celebración", dia.celebracion, (v) => { dia.celebracion = v; guardar(); }));
+  c.appendChild(entrada("Celebración", dia.celebracion, (v) => { dia.celebracion = v; celeb.textContent = v; guardar(); }));
   for (const sec of SECCIONES) {
     const bloque = dia[sec];
     if (!bloque && sec !== "cantos") continue;
@@ -330,6 +332,9 @@ async function iniciar() {
     a.download = `${actual}.yaml`; a.click(); URL.revokeObjectURL(a.href);
   });
   if (datos.publicacion_url) { $("publicar").hidden = false; $("publicar").addEventListener("click", publicar); }
+  else $("mas").before($("imprimir"));   // sin publicación, imprimir es la acción principal
+  for (const b of document.querySelectorAll("#mas .menu button")) b.addEventListener("click", () => { $("mas").open = false; });
+  document.addEventListener("click", (e) => { if (!$("mas").contains(e.target)) $("mas").open = false; });
   $("restaurar").addEventListener("click", () => {
     if (confirm("Se descartarán tus cambios de esta semana y volverá el borrador original. ¿Seguir?")) {
       borrarLocal(actual); abrir(actual); refrescarSelector();
