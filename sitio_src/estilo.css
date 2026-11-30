@@ -85,7 +85,6 @@ details.notas summary { cursor: pointer; font-weight: 600; color: var(--granate)
 .dia[data-color=verde] { --lit: #4f8a5b; } .dia[data-color=rojo] { --lit: #b3322f; }
 .dia[data-color=morado] { --lit: #70448f; } .dia[data-color=rosa] { --lit: #d78aa6; }
 .dia[data-color=blanco] { --lit: #d9ccaa; } .dia[data-color=azul] { --lit: #4a6fa5; }
-.dia { background: linear-gradient(to bottom, color-mix(in srgb, var(--lit) 16%, var(--tarjeta)) 0, var(--tarjeta) 120px); }
 .dia-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .dia-cab h3 { margin: 0; font: 600 1.55rem/1.1 var(--serif); color: var(--granate); letter-spacing: .06em; font-variant-caps: small-caps; }
 .dia-cab .num { font: 600 2.3rem/1 var(--serif); color: var(--oro); }
@@ -195,3 +194,11 @@ label.interruptor { display: flex; align-items: center; gap: 8px; margin: 10px 0
 #editor > * { animation: entra .22s ease-out; }
 @keyframes entra { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { #editor > *, details.mas .menu { animation: none; } }
+
+/* Franja para volver a Seminarium (la misma en Liturgia y Trayectos) */
+.a-seminarium { display: block; background: rgb(0 0 0 / .22); color: #f3e7c8; text-decoration: none;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px; font-size: .9rem; font-weight: 600; letter-spacing: .02em; }
+.a-seminarium span { display: flex; align-items: center; gap: 8px; max-width: var(--ancho-semi, 1120px); margin: 0 auto; }
+.a-seminarium b { font: 600 1.08rem/1 "EB Garamond", Georgia, serif; color: #e7c983; letter-spacing: .03em; }
+.a-seminarium svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.a-seminarium:hover, .a-seminarium:active { background: rgb(0 0 0 / .32); }
