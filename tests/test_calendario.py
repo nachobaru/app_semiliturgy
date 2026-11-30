@@ -95,3 +95,12 @@ def test_santa_maria_en_sabado():
     assert "Santa María en sábado" not in nombres(date(2026, 12, 5))     # Adviento
     assert "Santa María en sábado" not in nombres(date(2026, 11, 27))    # viernes
     assert dia_liturgico(date(2026, 11, 28)).celebracion.grado == "feria"  # sigue siendo opción, no lo del día
+
+
+def test_inmaculada_color_azul():
+    """En España la Inmaculada se celebra con ornamentos azules (privilegio)."""
+    from datetime import date
+    from semiliturgy.borrador import generar_borrador
+    h = generar_borrador(date(2026, 12, 6))
+    martes = next(d for d in h["dias"] if d["fecha"] == "2026-12-08")
+    assert martes["color"] == "azul" and "INMACULADA" in martes["celebracion"].upper()

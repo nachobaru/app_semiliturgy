@@ -1,7 +1,7 @@
 # Santoral fijo (fecha MM-DD).
 #
 # grado: solemnidad | fiesta | memoria | memoria_libre
-# color: blanco | rojo | morado | verde
+# color: blanco | rojo | morado | verde | azul (azul: solo la Inmaculada, privilegio de España)
 # comun: virgen | martires | pastores | doctores | virgenes | santos | apostoles
 #        (se usa para proponer el prefacio cuando no hay uno propio, y el himno)
 # himno: (opcional) de dónde se toma el himno si no es del `comun`: propio, o un común
@@ -119,7 +119,7 @@
 "12-04": {nombre: "San Juan Damasceno, presbítero y doctor", grado: memoria_libre, color: blanco, comun: pastores, himno: doctores}
 "12-06": {nombre: "San Nicolás, obispo", grado: memoria_libre, color: blanco, comun: pastores}
 "12-07": {nombre: "San Ambrosio, obispo y doctor", grado: memoria, color: blanco, comun: pastores}
-"12-08": {nombre: "Inmaculada Concepción de la Virgen María", grado: solemnidad, color: blanco, prefacio: "Propio"}
+"12-08": {nombre: "Inmaculada Concepción de la Virgen María", grado: solemnidad, color: azul, prefacio: "Propio"}  # azul: privilegio de España
 "12-09": {nombre: "San Juan Diego Cuauhtlatoatzin", grado: memoria_libre, color: blanco, comun: santos}
 "12-11": {nombre: "San Dámaso I, papa", grado: memoria_libre, color: blanco, comun: pastores}
 "12-12": {nombre: "Nuestra Señora de Guadalupe", grado: memoria_libre, color: blanco, comun: virgen}
