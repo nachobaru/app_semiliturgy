@@ -29,4 +29,4 @@ semanas_sin_repetir_cantos: 3
 # El encargado pulsa «Publicar» en Liturgia y la semana se guarda en una hoja de Google
 # mediante el script sitio_src/liturgia-script.gs. Aquí va la URL de su «Aplicación web»
 # (acaba en /exec). Vacía: no hay botón «Publicar» y «Hoy» muestra el borrador.
-publicacion_url: ""
+publicacion_url: "https://script.google.com/macros/s/AKfycbxwc8NfEoo24hnzG98raVTQU5x5VhMoUnpt9v31wjOS-lhjnRdfyuHxLeQfZ_oB7y6o/exec"
