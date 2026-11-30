@@ -108,3 +108,13 @@ def test_sitio_exporta_css_y_ajuste_de_la_hoja(tmp_path):
     assert "@page" in d["css"] and "data-color" in d["css"]
     assert "scrollHeight" in d["ajuste"] and "<script>" not in d["ajuste"]
     assert (tmp_path / "sitio" / "hoja.js").exists()
+
+
+def test_hoy_json(tmp_path):
+    construir(tmp_path / "sitio", 6, date(2026, 11, 25))
+    d = json.loads((tmp_path / "sitio" / "hoy.json").read_text(encoding="utf-8"))
+    assert set(d["semanas"]) == {"2026-11-22", "2026-11-29", "2026-12-06"}   # la anterior no está pregenerada
+    sem = d["semanas"]["2026-11-22"]
+    assert sem["revisada"] is True and d["semanas"]["2026-11-29"]["revisada"] is False
+    assert all("opciones" not in x and "adecuados" not in x for x in sem["dias"])
+    assert sem["dias"][0]["cantos"]["entrada"] and "publicacion_url" in d

@@ -1,10 +1,10 @@
-// Genera las PNG del icono de Ordo a partir de sitio_src/icono.svg.
+// Genera las PNG del icono de Liturgia a partir de sitio_src/icono.svg.
 //
 //   node scripts/generar_iconos.js [ruta/a/eb-garamond-latin-600-normal.woff2]
 //
 // Necesita Playwright con Chromium. La fuente (EB Garamond, licencia OFL) es opcional: si no se
 // pasa, se usa la serif del sistema. Solo se usa para renderizar: la web no carga ninguna fuente.
-// En el tamaño pequeño (32 px) se quitan la cruz y el filete para que la palabra se lea.
+// En el tamaño pequeño (32 px) solo queda la cruz, más grande, para que se distinga.
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -16,8 +16,8 @@ const fontFace = fuente
   ? `@font-face { font-family: "EB Garamond"; font-weight: 600;
        src: url(data:font/woff2;base64,${fs.readFileSync(fuente).toString("base64")}) format("woff2"); }`
   : "";
-const PEQUENO = `.cruz, .filete { display: none }
-  .palabra { font-size: 212px; font-weight: 700; transform: translateY(-50px); }`;
+const PEQUENO = `.filete, .palabra { display: none }
+  .cruz { transform: translate(-256px, -20px) scale(2); }`;
 
 (async () => {
   const b = await chromium.launch();

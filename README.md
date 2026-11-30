@@ -1,6 +1,6 @@
-# Ordo · app_semiliturgy
+# Liturgia · app_semiliturgy
 
-**Ordo** es el generador de la **hoja de liturgia semanal** del Seminario Metropolitano de Oviedo
+**Liturgia** (antes *Ordo*) es el generador de la **hoja de liturgia semanal** del Seminario Metropolitano de Oviedo
 (web: <https://nachobaru.github.io/app_semiliturgy/>).
 
 A partir de una fecha, la app calcula el calendario litúrgico de la semana y propone un
@@ -57,6 +57,15 @@ Playwright; la fuente EB Garamond, licencia OFL, es opcional y solo se usa para 
 
 La publica `.github/workflows/pages.yml` al subir a `main` y cada lunes. Hay que activarlo una vez en
 *Settings → Pages → Source: GitHub Actions*.
+
+### Publicar la hoja para «Hoy» (Seminarium)
+
+La pantalla **Hoy** de [Seminarium](https://nachobaru.github.io/app_seminarium/) enseña la hoja tal como la
+deja el encargado, con sus cambios. Para eso el encargado pulsa **Publicar** en la web: la semana se guarda en
+una hoja de Google mediante `sitio_src/liturgia-script.gs` (lectura pública, escritura con clave). Montarlo,
+una vez: seguir los pasos del comienzo de ese fichero y poner la URL `/exec` en `publicacion_url` de
+`config.yaml`. Mientras no esté, no sale el botón y «Hoy» usa `hoy.json` (la semana de `semanas/` si está
+revisada; si no, el borrador). `hoy.json` lo genera `generar_sitio.py` con unas pocas semanas alrededor de la actual.
 
 Los YAML de `semanas/` son también el **historial**: de ahí se saca qué cantos se han usado
 para no repetirlos. Conviene guardarlos en el repositorio.

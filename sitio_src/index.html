@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#7b1e2b">
-<title>Ordo · Seminario de Oviedo</title>
+<title>Liturgia · Seminarium</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <body>
 <header class="top"><div class="top-in">
   <div class="cruz" aria-hidden="true">✝</div>
-  <div><h1>Ordo</h1><p>Seminario Metropolitano de Oviedo</p></div>
+  <div><h1>Liturgia</h1><p>Seminario Metropolitano de Oviedo</p></div>
   <button type="button" id="ayuda-abrir" class="ayuda-btn" aria-haspopup="dialog">? Ayuda</button>
 </div></header>
 <main>
@@ -28,6 +28,7 @@
   <div id="aviso" class="aviso" hidden></div>
   <div id="editor"></div>
   <section id="acciones" class="barra" hidden>
+    <button id="publicar" hidden>Publicar</button>
     <button id="imprimir">Imprimir / guardar PDF</button>
     <button id="vista" class="sec">Actualizar vista previa</button>
     <button id="yaml" class="sec">Descargar YAML</button>
@@ -49,11 +50,11 @@
 </dialog>
 <dialog id="ayuda" class="dialogo" aria-labelledby="ayuda-titulo">
   <div class="sel-cab">
-    <div class="sel-fila"><h3 id="ayuda-titulo">Cómo se usa Ordo</h3>
+    <div class="sel-fila"><h3 id="ayuda-titulo">Cómo se usa Liturgia</h3>
       <button type="button" id="ayuda-cerrar" class="sec cerrar" aria-label="Cerrar">✕</button></div>
   </div>
   <div class="dlg-cuerpo ayuda">
-    <p>Ordo propone la hoja de liturgia de cada semana ya calculada: celebración de cada día, salmodia,
+    <p>Liturgia propone la hoja de liturgia de cada semana ya calculada: celebración de cada día, salmodia,
       antífonas, formulario, prefacio, himnos y cantos. Tú la revisas, cambias lo que quieras y sacas el PDF.</p>
 
     <h4>1. Elegir la semana</h4>
@@ -101,6 +102,9 @@
     <ul>
       <li>Los cambios se guardan solos, pero <b>solo en este navegador</b>: no se ven en otro dispositivo
         ni los ve nadie más.</li>
+      <li>Cuando la semana esté lista, pulsa <b>«Publicar»</b>: desde ese momento es la hoja que ve toda la
+        comunidad en la pantalla <b>«Hoy»</b> de Seminarium. La primera vez te pide la clave de publicación.
+        Si después cambias algo (un canto, por ejemplo), vuelve a pulsar «Publicar».</li>
       <li>Para que queden guardados de verdad, pulsa <b>«Descargar YAML»</b> y sube el fichero a la carpeta
         <code>semanas/</code> del repositorio (en GitHub: <i>Add file → Upload files</i>). Así esa semana queda
         como la oficial y cuenta para no repetir cantos en las siguientes.</li>

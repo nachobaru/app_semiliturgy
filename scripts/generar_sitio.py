@@ -94,6 +94,26 @@ def semanas(n: int, desde: date) -> dict[str, dict]:
     return dict(sorted(out.items()))
 
 
+CAMPOS_HOY = ("fecha", "dia", "celebracion", "color", "laudes_con_eucaristia", "laudes", "eucaristia", "cantos",
+              "visperas")
+
+
+def datos_hoy(datos: dict, desde: date) -> dict:
+    """Lo que lee la pantalla «Hoy» de Seminarium: unas pocas semanas alrededor de la actual, sin lo que
+    solo usa el editor (opciones, cantos adecuados, notas). La hoja publicada por el encargado, si la hay,
+    se pide aparte a `publicacion_url`; esto es la reserva (revisada en semanas/ o borrador)."""
+    d0 = domingo_de(desde)
+    ids = {(d0 + timedelta(weeks=i)).isoformat() for i in range(-1, 3)}
+    semanas = {}
+    for sid, h in datos["semanas"].items():
+        if sid not in ids:
+            continue
+        semanas[sid] = {"titulo": h["titulo"], "salterio": h["salterio"], "tiempo": h["tiempo"],
+                        "avisos": h.get("avisos") or "", "revisada": sid in datos["revisadas"],
+                        "dias": [{k: d[k] for k in CAMPOS_HOY if k in d} for d in h["dias"]]}
+    return {"generado": datos["generado"], "publicacion_url": datos["publicacion_url"], "semanas": semanas}
+
+
 def construir(salida: Path, n: int, desde: date) -> None:
     if salida.exists():
         shutil.rmtree(salida)
@@ -108,7 +128,11 @@ def construir(salida: Path, n: int, desde: date) -> None:
         "css": css_de_la_hoja(),
         "ajuste": ajuste_de_la_hoja(),
     }
+    datos["revisadas"] = sorted(p.stem for p in (RAIZ / "semanas").glob("*.yaml"))
+    datos["publicacion_url"] = cargar_config().get("publicacion_url") or ""
     (salida / "datos.json").write_text(json.dumps(datos, ensure_ascii=False, default=str), encoding="utf-8")
+    (salida / "hoy.json").write_text(json.dumps(datos_hoy(datos, desde), ensure_ascii=False, default=str),
+                                     encoding="utf-8")
     (salida / ".nojekyll").touch()
 
 
