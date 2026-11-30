@@ -24,3 +24,9 @@ antifonas_memoria: "Feria"
 
 # Cantos: no repetir un canto usado en las últimas N semanas (según semanas/*.yaml).
 semanas_sin_repetir_cantos: 3
+
+# Publicación de la hoja ya revisada (para la pantalla «Hoy» de Seminarium).
+# El encargado pulsa «Publicar» en Liturgia y la semana se guarda en una hoja de Google
+# mediante el script sitio_src/liturgia-script.gs. Aquí va la URL de su «Aplicación web»
+# (acaba en /exec). Vacía: no hay botón «Publicar» y «Hoy» muestra el borrador.
+publicacion_url: ""

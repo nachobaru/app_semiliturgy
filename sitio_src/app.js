@@ -3,6 +3,7 @@
    (scripts/generar_sitio.py); aquí solo se edita, se maqueta y se exporta. */
 
 const CLAVE = "semiliturgy:v1:";
+const CLAVE_PUBLICAR = "semiliturgy:clave-publicar";   // contraseña del script de publicación (solo el encargado)
 const SECCIONES = ["laudes", "eucaristia", "cantos", "visperas"];
 const MOMENTOS = ["entrada", "ofertorio", "comunion"];
 const ETIQ = { laudes: "Laudes", eucaristia: "Eucaristía", visperas: "Vísperas", cantos: "Cantos",
@@ -59,6 +60,38 @@ const aYaml = (h) => {
 };
 const aYamlTexto = (h) => "# Hoja de liturgia exportada desde la web. Súbela a semanas/ para que cuente en el historial de cantos.\n"
   + lineas(h, 0).join("\n") + "\n";
+
+/* ---------- publicar (hoja de Google, ver liturgia-script.gs): lo que se ve en «Hoy» de Seminarium ---------- */
+function hojaParaPublicar(h) {
+  const limpia = JSON.parse(JSON.stringify(h));
+  delete limpia.notas;
+  for (const d of limpia.dias) { delete d.opciones; delete d.opcion; delete d.adecuados; }
+  return limpia;
+}
+
+async function publicar() {
+  let clave = null;
+  try { clave = localStorage.getItem(CLAVE_PUBLICAR); } catch (e) { /* nada */ }
+  if (!clave) {
+    clave = prompt("Clave para publicar (la del script de la hoja de Google). Se recuerda en este navegador.");
+    if (!clave) return;
+  }
+  const b = $("publicar"); b.disabled = true; estado("Publicando…");
+  try {
+    const r = await fetch(datos.publicacion_url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ clave, semana: actual, hoja: hojaParaPublicar(hoja) }) });
+    const j = await r.json();
+    if (j.ok) {
+      try { localStorage.setItem(CLAVE_PUBLICAR, clave); } catch (e) { /* nada */ }
+      estado("Publicada: ya es la hoja que ve todo el mundo en «Hoy». Si cambias algo, vuelve a publicar.");
+    } else if (j.error === "clave") {
+      try { localStorage.removeItem(CLAVE_PUBLICAR); } catch (e) { /* nada */ }
+      estado("La clave no es correcta. Vuelve a pulsar «Publicar» y escríbela de nuevo.");
+    } else estado("No se pudo publicar (" + (j.error || "respuesta rara") + ").");
+  } catch (e) {
+    estado("No se pudo publicar: comprueba la conexión.");
+  } finally { b.disabled = false; }
+}
 
 /* ---------- interfaz ---------- */
 function estado(txt) { $("estado").textContent = txt; }
@@ -296,6 +329,7 @@ async function iniciar() {
     a.href = URL.createObjectURL(new Blob([aYaml(hoja)], { type: "text/yaml;charset=utf-8" }));
     a.download = `${actual}.yaml`; a.click(); URL.revokeObjectURL(a.href);
   });
+  if (datos.publicacion_url) { $("publicar").hidden = false; $("publicar").addEventListener("click", publicar); }
   $("restaurar").addEventListener("click", () => {
     if (confirm("Se descartarán tus cambios de esta semana y volverá el borrador original. ¿Seguir?")) {
       borrarLocal(actual); abrir(actual); refrescarSelector();
