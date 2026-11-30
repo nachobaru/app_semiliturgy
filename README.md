@@ -51,9 +51,8 @@ semanas) y luego el resto, agrupados por sección del cantoral, con número y p�
 número o título. Lo editado se guarda en el navegador y se exporta como YAML
 (**Descargar YAML**) para subirlo a `semanas/`.
 
-El icono está en `sitio_src/icono.svg` (fuente editable) y sus PNG (`icono-32/180/192/512.png`) se
-regeneran con `node scripts/generar_iconos.js [eb-garamond-latin-600-normal.woff2]` (necesita
-Playwright; la fuente EB Garamond, licencia OFL, es opcional y solo se usa para renderizar).
+Los iconos (`sitio_src/icono-*.png`) son el escudo oficial del Seminario con la insignia del libro; se
+regeneran con `node scripts/generar_iconos.js` (Playwright) a partir de `scripts/escudo-seminario.png`.
 
 La publica `.github/workflows/pages.yml` al subir a `main` y cada lunes. Hay que activarlo una vez en
 *Settings → Pages → Source: GitHub Actions*.
