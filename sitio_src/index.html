@@ -7,15 +7,26 @@
 <script>
   // Tema común a las apps de Seminarium (claro/oscuro); se aplica antes de pintar para que no parpadee
   try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+  // La pantalla de arranque solo sale al abrir la app, no en cada recarga ni al volver desde otra app
+  try {
+    if (sessionStorage.getItem("li.arranque") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.arranque = "no";
+    sessionStorage.setItem("li.arranque", "1");
+  } catch (e) {}
 </script>
 <meta name="theme-color" content="#7b1e2b">
 <title>Liturgia · Seminarium</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<div class="arranque" id="arranque" aria-hidden="true">
+  <img class="arranque-logo" src="icono.svg" alt="" width="132" height="132">
+  <p class="arranque-nombre">Liturgia</p>
+  <p class="arranque-lema">Hoja semanal del Seminario</p>
+</div>
 <header class="top"><div class="top-in">
   <img class="logo" src="icono.svg" alt="" width="44" height="44">
   <div><h1>Liturgia</h1><p>Seminario Metropolitano de Oviedo</p></div>
@@ -40,10 +51,15 @@
   <div id="editor"></div>
   <section id="acciones" class="barra" hidden>
     <button id="publicar" hidden>Publicar</button>
-    <button id="imprimir">Imprimir / guardar PDF</button>
-    <button id="vista" class="sec">Actualizar vista previa</button>
-    <button id="yaml" class="sec">Descargar YAML</button>
-    <button id="restaurar" class="sec">Restaurar borrador</button>
+    <details class="mas" id="mas">
+      <summary>Más</summary>
+      <div class="menu">
+        <button id="imprimir">Imprimir / guardar PDF</button>
+        <button id="vista">Actualizar vista previa</button>
+        <button id="yaml">Descargar YAML</button>
+        <button id="restaurar">Restaurar borrador</button>
+      </div>
+    </details>
   </section>
   <p class="nota">Los cambios se guardan solo en este navegador.
     <a href="#" id="ayuda-enlace">Cómo guardarlos, sacar el PDF y más</a>.</p>
@@ -104,8 +120,8 @@
     <h4>5. Sacar la hoja</h4>
     <ul>
       <li>Abajo tienes la <b>vista previa</b> con el formato de la hoja. Se actualiza con
-        «Actualizar vista previa» o al cambiar de opción o de canto.</li>
-      <li><b>«Imprimir / guardar PDF»</b> abre el diálogo de impresión: elige «Guardar como PDF» y
+        Más → «Actualizar vista previa» o al cambiar de opción o de canto.</li>
+      <li><b>Más → «Imprimir / guardar PDF»</b> abre el diálogo de impresión: elige «Guardar como PDF» y
         papel <b>A4 apaisado</b>. Mejor desde un ordenador.</li>
     </ul>
 
@@ -116,13 +132,14 @@
       <li>Cuando la semana esté lista, pulsa <b>«Publicar»</b>: desde ese momento es la hoja que ve toda la
         comunidad en la pantalla <b>«Hoy»</b> de Seminarium. La primera vez te pide la clave de publicación.
         Si después cambias algo (un canto, por ejemplo), vuelve a pulsar «Publicar».</li>
-      <li>Para que queden guardados de verdad, pulsa <b>«Descargar YAML»</b> y sube el fichero a la carpeta
+      <li>Para que queden guardados de verdad, pulsa <b>Más → «Descargar YAML»</b> y sube el fichero a la carpeta
         <code>semanas/</code> del repositorio (en GitHub: <i>Add file → Upload files</i>). Así esa semana queda
         como la oficial y cuenta para no repetir cantos en las siguientes.</li>
-      <li><b>«Restaurar borrador»</b> descarta tus cambios de la semana y vuelve a la propuesta original.</li>
+      <li><b>Más → «Restaurar borrador»</b> descarta tus cambios de la semana y vuelve a la propuesta original.</li>
     </ul>
   </div>
 </dialog>
+<script src="arranque.js"></script>
 <script src="tema.js"></script>
 <script src="hoja.js"></script>
 <script src="app.js"></script>

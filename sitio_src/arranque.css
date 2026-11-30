@@ -1,0 +1,24 @@
+/* Pantalla de arranque, la misma en Seminarium, Liturgia y Trayectos. Solo al abrir la app (no en cada recarga). */
+.arranque {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 4px;
+  background: radial-gradient(circle at 50% 38%, #9a2b3c 0%, #5d1420 62%, #3a0c14 100%);
+  color: #fff; overflow: hidden; animation: arranque-fuera .45s ease 1.4s forwards;
+}
+.arranque.salta { animation: arranque-fuera .25s ease 0s forwards; }
+html[data-arranque=no] .arranque { display: none; }
+.arranque::before {
+  content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; left: 50%; top: 38%;
+  translate: -50% -50%; background: radial-gradient(circle, rgb(255 255 255 / .28), transparent 66%);
+  animation: arranque-brillo 1.5s ease-out .15s both;
+}
+.arranque-logo { position: relative; width: 132px; height: 132px; margin-bottom: 14px; border-radius: 30px;
+  filter: drop-shadow(0 18px 36px rgb(0 0 0 / .4)); animation: arranque-logo .85s cubic-bezier(.2,1.5,.4,1) .12s both; }
+.arranque-nombre { position: relative; margin: 0; font: 600 2.4rem/1.1 "EB Garamond", Georgia, serif; letter-spacing: .02em;
+  animation: arranque-sube .55s cubic-bezier(.2,.8,.2,1) .55s both; }
+.arranque-lema { position: relative; margin: 0; opacity: .8; letter-spacing: .1em; text-transform: uppercase; font-size: .74rem;
+  font-weight: 600; color: #e7c983; animation: arranque-sube .55s ease .8s both; }
+@keyframes arranque-logo { from { opacity: 0; transform: scale(.35) rotate(-14deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes arranque-brillo { from { opacity: 0; scale: .4; } 45% { opacity: 1; } to { opacity: .55; scale: 1.25; } }
+@keyframes arranque-sube { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes arranque-fuera { to { opacity: 0; visibility: hidden; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .arranque { display: none; } }
