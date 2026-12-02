@@ -1,4 +1,3 @@
-@import url("arranque.css");
 /* EB Garamond (licencia OFL, fuentes/OFL.txt), incluida en la app para que funcione sin conexión */
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url(fuentes/eb-garamond-400.woff2) format("woff2"); }
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url(fuentes/eb-garamond-600.woff2) format("woff2"); }
