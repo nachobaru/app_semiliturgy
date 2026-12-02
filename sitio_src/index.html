@@ -7,11 +7,6 @@
 <script>
   // Tema común a las apps de Seminarium (claro/oscuro); se aplica antes de pintar para que no parpadee
   try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
-  // La pantalla de arranque solo sale al abrir la app, no en cada recarga ni al volver desde otra app
-  try {
-    if (sessionStorage.getItem("li.arranque") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.arranque = "no";
-    sessionStorage.setItem("li.arranque", "1");
-  } catch (e) {}
 </script>
 <meta name="theme-color" content="#7b1e2b">
 <title>Liturgia · Seminarium</title>
@@ -22,11 +17,6 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="arranque" id="arranque" aria-hidden="true">
-  <img class="arranque-logo" src="icono-512.png" alt="" width="132" height="132">
-  <p class="arranque-nombre">Liturgia</p>
-  <p class="arranque-lema">Hoja semanal del Seminario</p>
-</div>
 <header class="top"><a class="a-seminarium" href="../app_seminarium/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Seminarium</b></span></a><div class="top-in">
   <img class="logo" src="icono-192.png" alt="" width="44" height="44">
   <div><h1>Liturgia</h1><p>Seminario Metropolitano de Oviedo</p></div>
@@ -137,7 +127,6 @@
     </ul>
   </div>
 </dialog>
-<script src="arranque.js"></script>
 <script src="tema.js"></script>
 <script src="hoja.js"></script>
 <script src="app.js"></script>
