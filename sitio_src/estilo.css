@@ -208,13 +208,13 @@ label.interruptor { display: flex; align-items: center; gap: 8px; margin: 10px 0
    Se elige en Ajustes de Seminarium y se guarda en «seminarium.paleta» (atributo data-paleta en <html>). Los mismos
    valores que en Seminarium. «--granate» es el color principal; los colores litúrgicos y la hoja impresa no cambian.
    Los oscuros llevan más especificidad para ganar al claro. */
-:root[data-paleta=azul] { --granate: #3446b0; --granate-2: #26338a; --cab-a: #26338a; --cab-b: #3446b0;
-  --sombra-boton: rgba(38, 51, 138, .3); --sec-hover: #eef0fb; }
-:root[data-paleta=verde] { --granate: #2f802b; --granate-2: #23621f; --cab-a: #23621f; --cab-b: #2f802b;
-  --sombra-boton: rgba(35, 98, 31, .3); --sec-hover: #f0f7ee; }
+:root[data-paleta=azul] { --granate: #324376; --granate-2: #202d55; --cab-a: #202d55; --cab-b: #324376;
+  --sombra-boton: rgba(32, 45, 85, .3); --sec-hover: #eaedf5; }
+:root[data-paleta=verde] { --granate: #33663c; --granate-2: #214a28; --cab-a: #214a28; --cab-b: #33663c;
+  --sombra-boton: rgba(33, 74, 40, .3); --sec-hover: #ecf4ed; }
 @media (prefers-color-scheme: dark) {
-  :root[data-paleta=azul]:not([data-tema=claro]) { --granate: #6577e6; --granate-2: #3446b0; --sec-hover: #20243a; }
-  :root[data-paleta=verde]:not([data-tema=claro]) { --granate: #3d9538; --granate-2: #2f802b; --sec-hover: #1d2a1b; }
+  :root[data-paleta=azul]:not([data-tema=claro]) { --granate: #6478b9; --granate-2: #324376; --sec-hover: #212636; }
+  :root[data-paleta=verde]:not([data-tema=claro]) { --granate: #4d8957; --granate-2: #33663c; --sec-hover: #1f2e21; }
 }
-:root[data-paleta=azul][data-tema=oscuro] { --granate: #6577e6; --granate-2: #3446b0; --sec-hover: #20243a; }
-:root[data-paleta=verde][data-tema=oscuro] { --granate: #3d9538; --granate-2: #2f802b; --sec-hover: #1d2a1b; }
+:root[data-paleta=azul][data-tema=oscuro] { --granate: #6478b9; --granate-2: #324376; --sec-hover: #212636; }
+:root[data-paleta=verde][data-tema=oscuro] { --granate: #4d8957; --granate-2: #33663c; --sec-hover: #1f2e21; }
