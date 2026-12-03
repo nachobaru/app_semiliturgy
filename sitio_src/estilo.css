@@ -11,6 +11,7 @@
   color-scheme: light;
   --papel: #f7f2e8; --tarjeta: #fffdf9; --tinta: #2a2420; --suave: #7b6f64; --borde: #e7dccb;
   --granate: #7b1e2b; --granate-2: #5d1420; --oro: #b48a3c; --oro-claro: #f3e7c8; --campo: #fff;
+  --cab-a: #5d1420; --cab-b: #7b1e2b; --sombra-boton: rgba(123, 30, 43, .3);
   --sombra: 0 1px 2px rgba(60, 40, 20, .06), 0 6px 18px rgba(60, 40, 20, .07);
   --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --oro-tinta: #6b5116; --oro-borde: #e3cf9b; --oro-fondo: #fbf6ea; --oro-texto: #8a6a1f; --resalte: #f8f1e4;
@@ -38,7 +39,7 @@ body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, s
   background: var(--papel) radial-gradient(1200px 500px at 50% -200px, var(--brillo), transparent) no-repeat; }
 
 /* Cabecera */
-header.top { background: linear-gradient(135deg, #5d1420, #7b1e2b); color: #fff;
+header.top { background: linear-gradient(135deg, var(--cab-a), var(--cab-b)); color: #fff;
   border-bottom: 3px solid var(--oro); }
 .top-in { max-width: 1120px; margin: 0 auto; padding: 18px 16px; display: flex; align-items: center; gap: 14px; }
 .cruz { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
@@ -99,8 +100,8 @@ details.notas summary { cursor: pointer; font-weight: 600; color: var(--granate)
 .opcion:last-child { margin-bottom: 0; }
 .opcion small { display: block; color: var(--suave); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
 .opcion:hover { border-color: var(--oro); }
-.opcion[aria-checked=true] { background: var(--granate); border-color: var(--granate); color: #fff; box-shadow: 0 2px 8px rgba(123, 30, 43, .3); }
-.opcion[aria-checked=true] small { color: #f3dede; }
+.opcion[aria-checked=true] { background: var(--granate); border-color: var(--granate); color: #fff; box-shadow: 0 2px 8px var(--sombra-boton); }
+.opcion[aria-checked=true] small { color: rgba(255, 255, 255, .82); }
 
 fieldset { border: 0; border-top: 1px solid var(--borde); margin: 12px 0 0; padding: 4px 0 0; }
 legend { color: var(--granate); font-weight: 700; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; padding: 0 8px 0 0; }
@@ -202,3 +203,18 @@ label.interruptor { display: flex; align-items: center; gap: 8px; margin: 10px 0
 .a-seminarium svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .a-seminarium:hover, .a-seminarium:active { background: rgb(0 0 0 / .32); }
 .logo { box-shadow: 0 0 0 1.5px rgb(231 201 131 / .6); border-radius: 11px; }
+
+/* ---------- Color de la app: Granate (por defecto), Azul o Verde, siempre con el oro ----------
+   Se elige en Ajustes de Seminarium y se guarda en «seminarium.paleta» (atributo data-paleta en <html>). Los mismos
+   valores que en Seminarium. «--granate» es el color principal; los colores litúrgicos y la hoja impresa no cambian.
+   Los oscuros llevan más especificidad para ganar al claro. */
+:root[data-paleta=azul] { --granate: #3446b0; --granate-2: #26338a; --cab-a: #26338a; --cab-b: #3446b0;
+  --sombra-boton: rgba(38, 51, 138, .3); --sec-hover: #eef0fb; }
+:root[data-paleta=verde] { --granate: #2f802b; --granate-2: #23621f; --cab-a: #23621f; --cab-b: #2f802b;
+  --sombra-boton: rgba(35, 98, 31, .3); --sec-hover: #f0f7ee; }
+@media (prefers-color-scheme: dark) {
+  :root[data-paleta=azul]:not([data-tema=claro]) { --granate: #6577e6; --granate-2: #3446b0; --sec-hover: #20243a; }
+  :root[data-paleta=verde]:not([data-tema=claro]) { --granate: #3d9538; --granate-2: #2f802b; --sec-hover: #1d2a1b; }
+}
+:root[data-paleta=azul][data-tema=oscuro] { --granate: #6577e6; --granate-2: #3446b0; --sec-hover: #20243a; }
+:root[data-paleta=verde][data-tema=oscuro] { --granate: #3d9538; --granate-2: #2f802b; --sec-hover: #1d2a1b; }
