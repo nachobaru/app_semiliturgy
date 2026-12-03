@@ -8,6 +8,10 @@
     const efectivo = raiz.dataset.tema || (movil.matches ? "oscuro" : "claro");
     raiz.dataset.temaEfectivo = efectivo;
     if (boton) boton.setAttribute("aria-label", efectivo === "oscuro" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+    // La barra del navegador, del color de la cabecera (sigue al color elegido en Seminarium: «seminarium.paleta»)
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const c = getComputedStyle(raiz).getPropertyValue("--cab-b").trim();
+    if (meta && c) meta.content = c;
   }
   if (boton) boton.addEventListener("click", () => {
     raiz.dataset.tema = raiz.dataset.temaEfectivo === "oscuro" ? "claro" : "oscuro";
