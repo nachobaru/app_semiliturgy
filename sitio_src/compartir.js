@@ -83,14 +83,20 @@ async function copiarEnlace() {
   catch (e) { i.focus(); i.select(); $("env-estado").textContent = "Selecciónalo y cópialo a mano."; }
 }
 
+/* Descarga con un <a download>: es lo que la app Android sabe convertir en «Compartir» (pdf.save() no). */
+function bajar(blob, nombre) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nombre;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+
 function descargarArchivo() {
   let semanas = semanasEditadas();
   if (!Object.keys(semanas).length) semanas = { [actual]: hojaParaEnviar(hoja) };   // aún sin tocar: se manda tal cual
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ formato: FORMATO_ARCHIVO, v: 1, semanas })], { type: "application/json" }));
   const ids = Object.keys(semanas).sort();
-  a.download = ids.length === 1 ? `liturgia-${ids[0]}.json` : `liturgia-${ids.length}-semanas.json`;
-  a.click(); URL.revokeObjectURL(a.href);
+  bajar(new Blob([JSON.stringify({ formato: FORMATO_ARCHIVO, v: 1, semanas })], { type: "application/json" }),
+    ids.length === 1 ? `liturgia-${ids[0]}.json` : `liturgia-${ids.length}-semanas.json`);
 }
 
 /* ---------- recibir: pregunta antes de tocar nada ---------- */
@@ -168,8 +174,8 @@ async function descargarPdf() {
     const lienzo = await html2canvas(pagina, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
     const pdf = new jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
     pdf.addImage(lienzo.toDataURL("image/jpeg", 0.92), "JPEG", 8, 7, 281, 196);
-    pdf.save(`liturgia-${actual}.pdf`);
-    estado("PDF descargado.");
+    bajar(pdf.output("blob"), `liturgia-${actual}.pdf`);
+    estado(window.SeminariumAndroid ? "PDF listo: elige dónde guardarlo o enviarlo." : "PDF descargado.");
   } catch (e) {
     estado("No se pudo preparar el PDF (hace falta conexión la primera vez). Prueba con «Imprimir».");
   } finally { if (f) f.remove(); b.disabled = false; }
