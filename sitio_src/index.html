@@ -44,7 +44,10 @@
     <details class="mas" id="mas">
       <summary>Más</summary>
       <div class="menu">
-        <button id="imprimir">Imprimir / guardar PDF</button>
+        <button id="enviar-abrir">Enviar a otro dispositivo…</button>
+        <button id="recibir-abrir">Recibir una hoja (archivo)…</button>
+        <button id="pdf">Descargar PDF</button>
+        <button id="imprimir">Imprimir</button>
         <button id="vista">Actualizar vista previa</button>
         <button id="yaml">Descargar YAML</button>
         <button id="restaurar">Restaurar borrador</button>
@@ -64,6 +67,40 @@
     <label class="interruptor"><input type="checkbox" id="sel-todo"> Ver todo el cantoral</label>
   </div>
   <div id="sel-lista" class="sel-lista"></div>
+</dialog>
+<input type="file" id="recibir-archivo" accept=".json,application/json" hidden>
+<dialog id="enviar" class="dialogo" aria-labelledby="env-titulo">
+  <div class="sel-cab">
+    <div class="sel-fila"><div><h3 id="env-titulo">Enviar a otro dispositivo</h3><div id="env-titulo-semana" class="estado"></div></div>
+      <button type="button" id="env-cerrar" class="sec cerrar" aria-label="Cerrar">✕</button></div>
+  </div>
+  <div class="dlg-cuerpo ayuda">
+    <p>Abre el enlace en el otro dispositivo (el PC, por ejemplo) y te preguntará si quieres guardar esta hoja allí.
+      Nada se envía a ningún servidor: la hoja va dentro del propio enlace.</p>
+    <div id="env-qr" class="qr" hidden></div>
+    <p id="env-sin-qr" class="estado" hidden>La hoja es demasiado larga para un QR: usa el enlace o el archivo.</p>
+    <input type="text" id="env-enlace" readonly aria-label="Enlace de la hoja">
+    <div class="env-botones">
+      <button type="button" id="env-compartir">Compartir…</button>
+      <button type="button" id="env-copiar" class="sec">Copiar enlace</button>
+      <button type="button" id="env-archivo" class="sec">Descargar archivo</button>
+    </div>
+    <div id="env-estado" class="estado" role="status"></div>
+  </div>
+</dialog>
+<dialog id="importar" class="dialogo" aria-labelledby="imp-titulo">
+  <div class="sel-cab">
+    <div class="sel-fila"><h3 id="imp-titulo">Hoja recibida</h3></div>
+  </div>
+  <div class="dlg-cuerpo ayuda">
+    <p>Elige qué semanas guardar en este navegador. Las que ya tienen cambios aquí vienen sin marcar para no pisarlas.</p>
+    <div id="imp-lista"></div>
+    <p id="imp-vacio" class="estado" hidden>No hay nada que se pueda importar.</p>
+    <div class="env-botones">
+      <button type="button" id="imp-ok">Guardar las marcadas</button>
+      <button type="button" id="imp-cancelar" class="sec">Cancelar</button>
+    </div>
+  </div>
 </dialog>
 <dialog id="ayuda" class="dialogo" aria-labelledby="ayuda-titulo">
   <div class="sel-cab">
@@ -111,14 +148,18 @@
     <ul>
       <li>Abajo tienes la <b>vista previa</b> con el formato de la hoja. Se actualiza con
         Más → «Actualizar vista previa» o al cambiar de opción o de canto.</li>
-      <li><b>Más → «Imprimir / guardar PDF»</b> abre el diálogo de impresión: elige «Guardar como PDF» y
-        papel <b>A4 apaisado</b>. Mejor desde un ordenador.</li>
+      <li><b>Más → «Descargar PDF»</b> baja la hoja en A4 apaisado, lista para abrir o compartir
+        (también desde el móvil). <b>«Imprimir»</b> abre el diálogo de impresión del navegador: elige
+        «Guardar como PDF» y papel <b>A4 apaisado</b>.</li>
     </ul>
 
     <h4>6. Guardar y compartir</h4>
     <ul>
       <li>Los cambios se guardan solos, pero <b>solo en este navegador</b>: no se ven en otro dispositivo
         ni los ve nadie más.</li>
+      <li><b>Más → «Enviar a otro dispositivo…»</b> da un enlace (con QR) para abrir la hoja en el PC tal como
+        la tienes; también puedes descargar un archivo y, en el PC, usar <b>Más → «Recibir una hoja (archivo)…»</b>.
+        Antes de guardar, la app pregunta y no pisa las semanas que ya tengan cambios.</li>
       <li>Cuando la semana esté lista, pulsa <b>«Publicar»</b>: desde ese momento es la hoja que ve toda la
         comunidad en la pantalla <b>«Hoy»</b> de Seminarium. La primera vez te pide la clave de publicación.
         Si después cambias algo (un canto, por ejemplo), vuelve a pulsar «Publicar».</li>
@@ -130,7 +171,9 @@
   </div>
 </dialog>
 <script src="tema.js"></script>
+<script src="lib/qrcode.js"></script>
 <script src="hoja.js"></script>
+<script src="compartir.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

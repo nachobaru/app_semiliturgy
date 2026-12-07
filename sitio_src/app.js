@@ -335,6 +335,7 @@ async function iniciar() {
   else $("mas").before($("imprimir"));   // sin publicación, imprimir es la acción principal
   for (const b of document.querySelectorAll("#mas .menu button")) b.addEventListener("click", () => { $("mas").open = false; });
   document.addEventListener("click", (e) => { if (!$("mas").contains(e.target)) $("mas").open = false; });
+  iniciarCompartir();
   $("restaurar").addEventListener("click", () => {
     if (confirm("Se descartarán tus cambios de esta semana y volverá el borrador original. ¿Seguir?")) {
       borrarLocal(actual); abrir(actual); refrescarSelector();

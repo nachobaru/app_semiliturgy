@@ -218,3 +218,12 @@ label.interruptor { display: flex; align-items: center; gap: 8px; margin: 10px 0
 }
 :root[data-paleta=azul][data-tema=oscuro] { --granate: #6478b9; --granate-2: #324376; --sec-hover: #212636; }
 :root[data-paleta=verde][data-tema=oscuro] { --granate: #4d8957; --granate-2: #33663c; --sec-hover: #1f2e21; }
+
+/* Enviar y recibir hojas */
+.qr { width: min(260px, 70vw); margin: 4px auto 14px; padding: 8px; background: #fff; border-radius: 12px; border: 1px solid var(--borde); }
+.qr svg { display: block; width: 100%; height: auto; }
+#env-enlace { width: 100%; margin-bottom: 12px; font-size: .85rem; }
+.env-botones { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.imp-fila { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--borde); cursor: pointer; }
+.imp-fila input { margin-top: 4px; flex: none; width: auto; }
+.imp-fila small.choque { color: var(--granate); }
