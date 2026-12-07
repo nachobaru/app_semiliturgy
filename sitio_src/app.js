@@ -292,12 +292,8 @@ async function iniciar() {
   sel.addEventListener("change", () => abrir(sel.value));
   $("fecha").addEventListener("change", (e) => e.target.value && abrir(domingoDe(e.target.value)));
   $("vista").addEventListener("click", vistaPrevia);
-  $("imprimir").addEventListener("click", () => {
-    const f = $("previa"); $("tit-previa").hidden = false; $("papel").hidden = false; f.srcdoc = renderHoja(hoja, datos.css, datos.ajuste);
-    f.onload = () => { f.onload = null; f.contentWindow.focus(); f.contentWindow.print(); };
-  });
   if (datos.publicacion_url) { $("publicar").hidden = false; $("publicar").addEventListener("click", publicar); }
-  else $("mas").before($("imprimir"));   // sin publicación, imprimir es la acción principal
+  else $("mas").before($("pdf"));   // sin publicación, el PDF es la acción principal
   for (const b of document.querySelectorAll("#mas .menu button")) b.addEventListener("click", () => { $("mas").open = false; });
   document.addEventListener("click", (e) => { if (!$("mas").contains(e.target)) $("mas").open = false; });
   iniciarCompartir();

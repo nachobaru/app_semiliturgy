@@ -145,12 +145,23 @@ async function leerArchivo(f) {
   } catch (e) { aviso("Ese archivo no es una hoja de Liturgia."); }
 }
 
+/* Código de un enlace (o el enlace entero, pegado) → ofrece importarlo. Devuelve false si no es válido. */
+async function importarCodigo(codigo) {
+  try { const j = await decodificar(codigo); if (!j || typeof j.s !== "string") throw new Error("formato"); ofrecerImportar({ [j.s]: j.h }); return true; }
+  catch (e) { return false; }
+}
+
 async function importarDelEnlace() {
   const m = /^#hoja=(.+)$/.exec(location.hash);
   if (!m) return;
   history.replaceState(null, "", location.pathname + location.search);   // para que recargar no vuelva a preguntar
-  try { const j = await decodificar(m[1]); if (!j || typeof j.s !== "string") throw new Error("formato"); ofrecerImportar({ [j.s]: j.h }); }
-  catch (e) { aviso("El enlace está incompleto o no es de Liturgia. Pídelo de nuevo."); }
+  if (!await importarCodigo(m[1])) aviso("El enlace está incompleto o no es de Liturgia. Pídelo de nuevo.");
+}
+
+async function usarEnlacePegado() {
+  const m = /#hoja=([\w-]+)/.exec($("rec-enlace").value);
+  if (m && await importarCodigo(m[1])) { $("recibir").close(); return; }
+  $("rec-error").textContent = "Ese enlace no es de una hoja de Liturgia o está cortado. Cópialo entero otra vez.";
 }
 
 /* ---------- PDF descargable (A4 apaisado) ---------- */
@@ -177,7 +188,7 @@ async function descargarPdf() {
     bajar(pdf.output("blob"), `liturgia-${actual}.pdf`);
     estado(window.SeminariumAndroid ? "PDF listo: elige dónde guardarlo o enviarlo." : "PDF descargado.");
   } catch (e) {
-    estado("No se pudo preparar el PDF (hace falta conexión la primera vez). Prueba con «Imprimir».");
+    estado("No se pudo preparar el PDF (hace falta conexión la primera vez). Vuelve a intentarlo.");
   } finally { if (f) f.remove(); b.disabled = false; }
 }
 
@@ -190,11 +201,15 @@ function iniciarCompartir() {
   });
   $("env-archivo").addEventListener("click", descargarArchivo);
   $("env-enlace").addEventListener("focus", (e) => e.target.select());
-  $("recibir-abrir").addEventListener("click", () => $("recibir-archivo").click());
+  $("recibir-abrir").addEventListener("click", () => { $("rec-enlace").value = ""; $("rec-error").textContent = ""; $("recibir").showModal(); });
+  $("rec-cerrar").addEventListener("click", () => $("recibir").close());
+  $("rec-ok").addEventListener("click", usarEnlacePegado);
+  $("rec-enlace").addEventListener("keydown", (e) => { if (e.key === "Enter") usarEnlacePegado(); });
+  $("rec-archivo").addEventListener("click", () => { $("recibir").close(); $("recibir-archivo").click(); });
   $("recibir-archivo").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) leerArchivo(f); });
   $("imp-ok").addEventListener("click", confirmarImportar);
   $("imp-cancelar").addEventListener("click", () => $("importar").close());
-  for (const id of ["enviar", "importar"]) $(id).addEventListener("click", (e) => { if (e.target.id === id) e.target.close(); });
+  for (const id of ["enviar", "importar", "recibir"]) $(id).addEventListener("click", (e) => { if (e.target.id === id) e.target.close(); });
   $("pdf").addEventListener("click", descargarPdf);
   importarDelEnlace();
 }
