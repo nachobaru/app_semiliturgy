@@ -48,8 +48,8 @@ borradores de las próximas ~80 semanas se pregeneran con las reglas de Python y
 YAML revisados de `semanas/`. Cada canto tiene un botón **Elegir** que abre un buscador: primero los
 cantos adecuados para ese día y momento (según el tiempo, la fiesta y sin los usados en las últimas
 semanas) y luego el resto, agrupados por sección del cantoral, con número y página; se busca por
-número o título. Lo editado se guarda en el navegador y se exporta como YAML
-(**Descargar YAML**) para subirlo a `semanas/`.
+número o título. Lo editado se guarda en el navegador; para llevarlo a otro dispositivo
+(**Enviar a otro dispositivo…**: enlace con QR o archivo) o sacar el PDF (**Descargar PDF**).
 
 Los iconos (`sitio_src/icono-*.png`) son el escudo oficial del Seminario con la insignia del libro; se
 regeneran con `node scripts/generar_iconos.js` (Playwright) a partir de `scripts/escudo-seminario.png`.
