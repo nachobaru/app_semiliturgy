@@ -43,7 +43,7 @@ No tiene usuarios ni contraseña: escucha solo en `127.0.0.1`. No la expongas a 
 ### Versión estática (GitHub Pages)
 
 `python scripts/generar_sitio.py` crea `sitio/`: una página sin servidor que edita los borradores
-en el navegador, muestra la hoja y la imprime a PDF (diálogo de impresión, A4 apaisado). Los
+en el navegador, muestra la hoja y la baja como PDF (A4 apaisado). Los
 borradores de las próximas ~80 semanas se pregeneran con las reglas de Python y se respetan los
 YAML revisados de `semanas/`. Cada canto tiene un botón **Elegir** que abre un buscador: primero los
 cantos adecuados para ese día y momento (según el tiempo, la fiesta y sin los usados en las últimas

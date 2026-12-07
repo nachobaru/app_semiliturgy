@@ -45,9 +45,8 @@
       <summary>Más</summary>
       <div class="menu">
         <button id="enviar-abrir">Enviar a otro dispositivo…</button>
-        <button id="recibir-abrir">Recibir una hoja (archivo)…</button>
+        <button id="recibir-abrir">Recibir una hoja…</button>
         <button id="pdf">Descargar PDF</button>
-        <button id="imprimir">Imprimir</button>
         <button id="vista">Actualizar vista previa</button>
         <button id="restaurar">Restaurar borrador</button>
       </div>
@@ -85,6 +84,21 @@
       <button type="button" id="env-archivo" class="sec">Descargar archivo</button>
     </div>
     <div id="env-estado" class="estado" role="status"></div>
+  </div>
+</dialog>
+<dialog id="recibir" class="dialogo" aria-labelledby="rec-titulo">
+  <div class="sel-cab">
+    <div class="sel-fila"><h3 id="rec-titulo">Recibir una hoja</h3>
+      <button type="button" id="rec-cerrar" class="sec cerrar" aria-label="Cerrar">✕</button></div>
+  </div>
+  <div class="dlg-cuerpo ayuda">
+    <p>Pega el enlace que te han enviado desde otro dispositivo. Antes de guardar nada te preguntaré.</p>
+    <input type="text" id="rec-enlace" placeholder="Pega aquí el enlace" aria-label="Enlace de la hoja" autocomplete="off">
+    <div id="rec-error" class="estado" role="status"></div>
+    <div class="env-botones">
+      <button type="button" id="rec-ok">Usar enlace</button>
+      <button type="button" id="rec-archivo" class="sec">Elegir archivo…</button>
+    </div>
   </div>
 </dialog>
 <dialog id="importar" class="dialogo" aria-labelledby="imp-titulo">
@@ -148,8 +162,7 @@
       <li>Abajo tienes la <b>vista previa</b> con el formato de la hoja. Se actualiza con
         Más → «Actualizar vista previa» o al cambiar de opción o de canto.</li>
       <li><b>Más → «Descargar PDF»</b> baja la hoja en A4 apaisado, lista para abrir o compartir
-        (también desde el móvil). <b>«Imprimir»</b> abre el diálogo de impresión del navegador: elige
-        «Guardar como PDF» y papel <b>A4 apaisado</b>.</li>
+        (también desde el móvil). Es el PDF ya maquetado: ábrelo e imprímelo desde ahí.</li>
     </ul>
 
     <h4>6. Guardar y compartir</h4>
@@ -157,7 +170,7 @@
       <li>Los cambios se guardan solos, pero <b>solo en este navegador</b>: no se ven en otro dispositivo
         ni los ve nadie más.</li>
       <li><b>Más → «Enviar a otro dispositivo…»</b> da un enlace (con QR) para abrir la hoja en el PC tal como
-        la tienes; también puedes descargar un archivo y, en el PC, usar <b>Más → «Recibir una hoja (archivo)…»</b>.
+        la tienes; también puedes descargar un archivo y, en el PC, usar <b>Más → «Recibir una hoja…»</b>.
         Antes de guardar, la app pregunta y no pisa las semanas que ya tengan cambios.</li>
       <li>Cuando la semana esté lista, pulsa <b>«Publicar»</b>: desde ese momento es la hoja que ve toda la
         comunidad en la pantalla <b>«Hoy»</b> de Seminarium. La primera vez te pide la clave de publicación.
