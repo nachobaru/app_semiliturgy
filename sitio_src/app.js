@@ -31,36 +31,6 @@ function domingoDe(iso) {
 
 /* La maqueta de la hoja impresa está en hoja.js (renderHoja). */
 
-/* ---------- YAML (estructura simple: dicts, listas y cadenas) ---------- */
-const escalar = (v) => v === null || v === undefined ? "null" : typeof v === "string" ? JSON.stringify(v) : String(v);
-const clave = (k) => /^[A-Za-z_]\w*$/.test(k) ? k : JSON.stringify(k);
-const vacio = (v) => v && typeof v === "object" && Object.keys(v).length === 0;
-function lineas(v, n) {
-  const sp = " ".repeat(n), out = [];
-  if (Array.isArray(v)) {
-    for (const it of v) {
-      if (it && typeof it === "object" && !vacio(it)) {
-        const sub = lineas(it, n + 2);
-        sub[0] = sp + "- " + sub[0].slice(n + 2);
-        out.push(...sub);
-      } else out.push(`${sp}- ${vacio(it) ? (Array.isArray(it) ? "[]" : "{}") : escalar(it)}`);
-    }
-  } else {
-    for (const [k, x] of Object.entries(v)) {
-      if (x && typeof x === "object" && !vacio(x)) out.push(`${sp}${clave(k)}:`, ...lineas(x, n + 2));
-      else out.push(`${sp}${clave(k)}: ${vacio(x) ? (Array.isArray(x) ? "[]" : "{}") : escalar(x)}`);
-    }
-  }
-  return out;
-}
-const aYaml = (h) => {
-  const limpia = JSON.parse(JSON.stringify(h));
-  for (const d of limpia.dias) { delete d.opciones; delete d.opcion; delete d.adecuados; }   // en el YAML solo queda lo elegido
-  return aYamlTexto(limpia);
-};
-const aYamlTexto = (h) => "# Hoja de liturgia exportada desde la web. Súbela a semanas/ para que cuente en el historial de cantos.\n"
-  + lineas(h, 0).join("\n") + "\n";
-
 /* ---------- publicar (hoja de Google, ver liturgia-script.gs): lo que se ve en «Hoy» de Seminarium ---------- */
 function hojaParaPublicar(h) {
   const limpia = JSON.parse(JSON.stringify(h));
@@ -98,7 +68,7 @@ function estado(txt) { $("estado").textContent = txt; }
 function aviso(txt) { const a = $("aviso"); a.hidden = !txt; a.textContent = txt || ""; }
 
 function guardar() {
-  estado(guardarLocal(actual, hoja) ? "Cambios guardados en este navegador." : "No se pudo guardar en el navegador: descarga el YAML.");
+  estado(guardarLocal(actual, hoja) ? "Cambios guardados en este navegador." : "No se pudo guardar en el navegador (¿modo privado?): usa «Enviar a otro dispositivo» para llevarte la hoja.");
   refrescarSelector();
 }
 
@@ -326,15 +296,11 @@ async function iniciar() {
     const f = $("previa"); $("tit-previa").hidden = false; $("papel").hidden = false; f.srcdoc = renderHoja(hoja, datos.css, datos.ajuste);
     f.onload = () => { f.onload = null; f.contentWindow.focus(); f.contentWindow.print(); };
   });
-  $("yaml").addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([aYaml(hoja)], { type: "text/yaml;charset=utf-8" }));
-    a.download = `${actual}.yaml`; a.click(); URL.revokeObjectURL(a.href);
-  });
   if (datos.publicacion_url) { $("publicar").hidden = false; $("publicar").addEventListener("click", publicar); }
   else $("mas").before($("imprimir"));   // sin publicación, imprimir es la acción principal
   for (const b of document.querySelectorAll("#mas .menu button")) b.addEventListener("click", () => { $("mas").open = false; });
   document.addEventListener("click", (e) => { if (!$("mas").contains(e.target)) $("mas").open = false; });
+  iniciarCompartir();
   $("restaurar").addEventListener("click", () => {
     if (confirm("Se descartarán tus cambios de esta semana y volverá el borrador original. ¿Seguir?")) {
       borrarLocal(actual); abrir(actual); refrescarSelector();

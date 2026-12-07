@@ -1,0 +1,5 @@
+Bibliotecas de terceros incluidas tal cual (todas con licencia MIT):
+- qrcode.js: QR Code Generator for JavaScript 2.0.4 (Kazuhiko Arase)
+- html2canvas.min.js: html2canvas 1.4.1 (Niklas von Hertzen)
+- jspdf.umd.min.js: jsPDF 4.2.1 (James Hall, yWorks GmbH)
+Se cargan solo al usarlas (el PDF se carga al pulsar «Descargar PDF»).
