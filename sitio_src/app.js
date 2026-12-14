@@ -39,27 +39,71 @@ function hojaParaPublicar(h) {
   return limpia;
 }
 
+/* Reserva para Safari/Mac: si fetch falla (redirección de script.google.com bloqueada), se envía con un
+   formulario a un iframe oculto (no se puede leer la respuesta) y se comprueba con un GET. */
+function enviarConFormulario(cuerpo) {
+  return new Promise((resolver) => {
+    const nombre = "pub" + Date.now();
+    const f = document.createElement("iframe"); f.name = nombre; f.hidden = true;
+    const form = document.createElement("form");
+    form.method = "POST"; form.action = datos.publicacion_url; form.target = nombre; form.hidden = true;
+    form.enctype = "text/plain";
+    const i = document.createElement("input"); i.type = "hidden";
+    // con enctype text/plain el cuerpo es «nombre=valor»: el «=» queda dentro de un campo de relleno del JSON
+    i.name = cuerpo.slice(0, -1) + ',"x":"'; i.value = '"}';
+    form.appendChild(i); document.body.append(f, form);
+    form.submit();
+    setTimeout(() => { f.remove(); form.remove(); resolver(); }, 4000);
+  });
+}
+
+async function comprobarPublicada(desde) {
+  try {
+    const r = await fetch(datos.publicacion_url + "?semana=" + encodeURIComponent(actual) + "&t=" + Date.now());
+    const j = await r.json();
+    return !!(j.publicada && Date.parse(j.publicada) >= desde - 5000);
+  } catch (e) { return null; }   // no se pudo comprobar
+}
+
+function falloPublicar(txt) {
+  estado(txt); aviso(txt);
+  try { alert(txt); } catch (e) { /* nada */ }
+}
+
 async function publicar() {
   let clave = null;
   try { clave = localStorage.getItem(CLAVE_PUBLICAR); } catch (e) { /* nada */ }
   if (!clave) {
     clave = prompt("Clave para publicar (la del script de la hoja de Google). Se recuerda en este navegador.");
-    if (!clave) return;
+    if (!clave) { estado("Publicación cancelada: no se escribió la clave."); return; }
   }
-  const b = $("publicar"); b.disabled = true; estado("Publicando…");
+  const b = $("publicar"); b.disabled = true; estado("Publicando…"); aviso("");
+  const cuerpo = JSON.stringify({ clave, semana: actual, hoja: hojaParaPublicar(hoja) });
+  const inicio = Date.now();
   try {
-    const r = await fetch(datos.publicacion_url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ clave, semana: actual, hoja: hojaParaPublicar(hoja) }) });
-    const j = await r.json();
+    let j;
+    try {
+      const r = await fetch(datos.publicacion_url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: cuerpo });
+      j = await r.json();
+    } catch (e) {
+      // Safari suele fallar aquí: se reintenta con formulario y se comprueba el resultado
+      estado("Publicando (método alternativo)…");
+      await enviarConFormulario(cuerpo);
+      const ok = await comprobarPublicada(inicio);
+      if (ok === true) j = { ok: true };
+      else if (ok === false) { falloPublicar("No se pudo publicar: el servidor no la guardó (¿clave incorrecta?). Pulsa «Publicar» y escribe la clave otra vez."); try { localStorage.removeItem(CLAVE_PUBLICAR); } catch (e2) { /* nada */ } return; }
+      else { falloPublicar("No se pudo confirmar la publicación: el navegador (¿Safari?) bloquea la respuesta. Prueba con Chrome o comprueba «Hoy» en Seminarium."); return; }
+    }
     if (j.ok) {
       try { localStorage.setItem(CLAVE_PUBLICAR, clave); } catch (e) { /* nada */ }
+      aviso("");
       estado("Publicada: ya es la hoja que ve todo el mundo en «Hoy». Si cambias algo, vuelve a publicar.");
     } else if (j.error === "clave") {
       try { localStorage.removeItem(CLAVE_PUBLICAR); } catch (e) { /* nada */ }
-      estado("La clave no es correcta. Vuelve a pulsar «Publicar» y escríbela de nuevo.");
-    } else estado("No se pudo publicar (" + (j.error || "respuesta rara") + ").");
+      falloPublicar("La clave no es correcta. Vuelve a pulsar «Publicar» y escríbela de nuevo.");
+    } else falloPublicar("No se pudo publicar (" + (j.error || "respuesta rara") + ").");
   } catch (e) {
-    estado("No se pudo publicar: comprueba la conexión.");
+    falloPublicar("No se pudo publicar: comprueba la conexión.");
   } finally { b.disabled = false; }
 }
 
